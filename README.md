@@ -32,7 +32,7 @@ HTML, CSS and JavaScript, with a 3D hero built on [Three.js](https://threejs.org
 | --- | --- |
 | [`index.html`](index.html) | Page content |
 | [`assets/style.css`](assets/style.css) | Design and responsive layout |
-| [`assets/script.js`](assets/script.js) | Scroll, stacking and tilt animations |
+| [`assets/script.js`](assets/script.js) | Scroll, project deck and tilt animations |
 | [`src/hero3d.js`](src/hero3d.js) | 3D scene source |
 
 After editing the 3D scene, rebuild it:

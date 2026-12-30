@@ -8,17 +8,17 @@ if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new Scene(), camera = new PerspectiveCamera(45, 1, .1, 100);
   camera.position.z = 14;
-  scene.add(new AmbientLight(0x8899cc, .9));
-  const warm = new PointLight(0xffb454, 220), cool = new PointLight(0x5eead4, 220);
+  scene.add(new AmbientLight(0xffc9a0, .9));
+  const warm = new PointLight(0xffb454, 220), cool = new PointLight(0xff7a0a, 220);
   warm.position.set(6, 5, 6); cool.position.set(-6, -4, 5); scene.add(warm, cool);
 
   // Central crystal with a wireframe shell
   const core = new Group();
-  const crystal = new Mesh(new IcosahedronGeometry(1.7, 0), new MeshStandardMaterial({color: 0x273463, metalness: .55, roughness: .25, flatShading: true}));
-  const shell = new Mesh(new IcosahedronGeometry(2.45, 1), new MeshBasicMaterial({color: 0x5eead4, wireframe: true, transparent: true, opacity: .35}));
+  const crystal = new Mesh(new IcosahedronGeometry(1.7, 0), new MeshStandardMaterial({color: 0x5a2a08, metalness: .55, roughness: .25, flatShading: true}));
+  const shell = new Mesh(new IcosahedronGeometry(2.45, 1), new MeshBasicMaterial({color: 0xff7a0a, wireframe: true, transparent: true, opacity: .35}));
   core.add(crystal, shell);
   // Orbit rings, each carrying a satellite
-  const orbits = [[3.2, 1.25, .2, 0xffb454, .6], [3.8, -.9, .7, 0x5eead4, -.42], [4.4, .35, -.8, 0x9d8cff, .3]].map(([r, x, y, color, speed]) => {
+  const orbits = [[3.2, 1.25, .2, 0xffb454, .6], [3.8, -.9, .7, 0xff7a0a, -.42], [4.4, .35, -.8, 0xffd2a6, .3]].map(([r, x, y, color, speed]) => {
     const tilt = new Group(), spin = new Group();
     tilt.rotation.set(x, y, 0);
     const dot = new Mesh(new SphereGeometry(.16, 20, 20), new MeshBasicMaterial({color}));
@@ -36,7 +36,7 @@ if (renderer) {
     pos[i] = (Math.random() - .5) * 44; pos[i + 1] = (Math.random() - .5) * 30; pos[i + 2] = (Math.random() - .5) * 20 - 4;
   }
   const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(pos, 3));
-  const stars = new Points(geo, new PointsMaterial({color: 0x9fb4ff, size: .05, transparent: true, opacity: .7}));
+  const stars = new Points(geo, new PointsMaterial({color: 0xffb775, size: .05, transparent: true, opacity: .7}));
   scene.add(stars);
 
   let mx = 0, my = 0, home = {x: 0, y: 0, s: 1};

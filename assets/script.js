@@ -50,92 +50,94 @@ if (!still && matchMedia('(hover: hover)').matches) {
   });
 }
 
-// Project deck: cards stack on each other, advance on their own and can be scrolled by hand
+// Project deck: cards stack on each other, slide sideways on their own and can be moved by hand
 function buildDeck() {
   const stack = document.querySelector('.stack');
   const cards = [...stack.querySelectorAll('.project')];
   const track = document.createElement('div');
   track.append(...cards);
   stack.append(track);
+  stack.classList.add('deck');
   stack.tabIndex = 0;
   stack.setAttribute('role', 'region');
-  stack.setAttribute('aria-label', 'Projects, scroll to see more');
+  stack.setAttribute('aria-label', 'Projects, scroll sideways to see more');
+
+  let step = 0, paused = still, hovering = false, holdUntil = 0, timer;
+  const current = () => Math.round(stack.scrollLeft / step) || 0;
+  const go = (i) => stack.scrollTo({left: i * step, behavior: still ? 'auto' : 'smooth'});
+  const hold = () => { holdUntil = Date.now() + 8000; };
+  const move = (by) => { hold(); go((current() + by + cards.length) % cards.length); };
 
   const controls = document.createElement('div');
   controls.className = 'controls';
+  const button = (text, label, onClick) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    if (label) b.setAttribute('aria-label', label);
+    b.onclick = onClick;
+    controls.append(b);
+    return b;
+  };
+  button('←', 'Previous project', () => move(-1));
   const dots = cards.map((card, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'dot';
-    dot.setAttribute('aria-label', `Show ${card.querySelector('h3').textContent}`);
-    dot.onclick = () => { hold(); go(i); };
-    controls.append(dot);
     const marker = document.createElement('i');
     marker.className = 'snap';
     track.append(marker);
+    const dot = button('', `Show ${card.querySelector('h3').textContent}`, () => { hold(); go(i); });
+    dot.className = 'dot';
     return dot;
   });
-  const toggle = document.createElement('button');
-  toggle.className = 'toggle';
-  controls.append(toggle);
+  button('→', 'Next project', () => move(1));
+  const toggle = button('', '', () => { paused = !paused; holdUntil = 0; label(); });
+  const label = () => { toggle.textContent = paused ? '▶ Play' : '❚❚ Pause'; };
+  label();
   stack.after(controls);
-
-  let height = 0, paused = still, hovering = false, visible = false, holdUntil = 0, timer;
-  const current = () => Math.round(stack.scrollTop / height) || 0;
-  const go = (i) => stack.scrollTo({top: i * height, behavior: still ? 'auto' : 'smooth'});
-  const hold = () => { holdUntil = Date.now() + 8000; };
 
   function update() {
     cards.forEach((card, i) => {
       // p goes from 0 to 1 as the next card slides over this one
-      const p = i < cards.length - 1 ? Math.max(0, Math.min(1, stack.scrollTop / height - i)) : 0;
-      card.style.transform = p && !still ? `scale(${1 - p * .08})` : '';
+      const p = i < cards.length - 1 ? Math.max(0, Math.min(1, stack.scrollLeft / step - i)) : 0;
+      card.style.transform = p && !still ? `scale(${1 - p * .06})` : '';
       card.style.filter = p ? `brightness(${1 - p * .3})` : '';
     });
     dots.forEach((dot, i) => dot.setAttribute('aria-current', i === current()));
   }
 
   function size() {
-    const index = height ? current() : 0;
-    stack.classList.remove('deck');
-    const tallest = Math.ceil(Math.max(...cards.map((c) => c.offsetHeight)));
-    // Very short screens (phone held sideways) get a plain list instead
-    const fits = tallest + 126 < innerHeight;
-    controls.hidden = !fits;
-    if (!fits) {
-      height = 0;
-      cards.forEach((c) => { c.style.transform = c.style.filter = ''; });
-      return;
-    }
-    // Each step leaves an 18px edge of the card underneath showing
-    height = tallest - 18;
-    stack.style.setProperty('--card', `${tallest}px`);
-    stack.classList.add('deck');
-    [...track.querySelectorAll('.snap')].forEach((m, i) => { m.style.top = `${i * height}px`; });
-    stack.scrollTop = index * height;
+    const index = step ? current() : 0;
+    // 14px of every earlier card stays visible at the edge
+    const card = stack.clientWidth - 14 * (cards.length - 1);
+    step = card - 14;
+    stack.style.setProperty('--card', `${card}px`);
+    track.querySelectorAll('.snap').forEach((m, i) => { m.style.left = `${i * step}px`; });
+    stack.scrollLeft = index * step;
     update();
   }
 
-  function label() { toggle.textContent = paused ? '▶ Play' : '❚❚ Pause'; }
-  toggle.onclick = () => { paused = !paused; holdUntil = 0; label(); };
-  label();
-
-  stack.addEventListener('scroll', () => height && update(), {passive: true});
+  stack.addEventListener('scroll', update, {passive: true});
   ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'].forEach((type) =>
     stack.addEventListener(type, hold, {passive: true}));
   stack.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
   stack.addEventListener('pointerleave', () => { hovering = false; });
 
+  // Mouse users can drag; touch screens swipe natively
+  let startX = null;
+  stack.addEventListener('pointerdown', (e) => { startX = e.pointerType === 'mouse' ? e.clientX : null; });
+  addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) go(Math.max(0, Math.min(cards.length - 1, current() + (dx < 0 ? 1 : -1))));
+  });
+
   new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio > .6;
     clearInterval(timer);
-    if (visible) timer = setInterval(() => {
-      if (!height || paused || hovering || document.hidden || Date.now() < holdUntil) return;
+    if (entry.intersectionRatio >= .5) timer = setInterval(() => {
+      if (paused || hovering || document.hidden || Date.now() < holdUntil) return;
       go((current() + 1) % cards.length);
     }, 3500);
-  }, {threshold: [0, .6, 1]}).observe(stack);
+  }, {threshold: [0, .5]}).observe(stack);
 
-  let width = innerWidth;
-  // Ignore height-only resizes, which phones fire when the address bar hides
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; size(); } });
+  addEventListener('resize', size);
   size();
 }
