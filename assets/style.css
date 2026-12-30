@@ -59,3 +59,47 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;col
 .js .reveal.in{opacity:1;transform:none}
 @media(max-width:760px){.hero,.project{grid-template-columns:1fr}.hero{padding-top:48px}header{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* 3D background and motion */
+#scene{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
+html{background:var(--bg)}body{background:transparent;overflow-x:clip}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--a),var(--b));transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.hero{min-height:calc(100vh - 60px);padding-bottom:64px}
+h1{background:linear-gradient(100deg,#fff 30%,var(--b) 50%,var(--a) 65%,#fff 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.js h1.enter{animation:rise .8s .1s both,shine 7s 1s linear infinite}
+.js .enter{animation:rise .8s both}
+.js .role.enter{animation-delay:.2s}.js .lead.enter{animation-delay:.3s}.js .actions.enter{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.terminal{align-self:end;background:rgba(8,12,24,.72);backdrop-filter:blur(8px)}
+.job,.skill,.cert{background:rgba(19,26,48,.82)}
+.tilt{--rx:0deg;--ry:0deg;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))}
+.terminal.tilt{transition:transform .15s}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:rgba(19,26,48,.5)}
+.marquee div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marquee span{font:500 20px Space,sans-serif;color:var(--muted);padding:0 28px;white-space:nowrap}
+.marquee span::after{content:"◆";color:var(--a);font-size:10px;margin-left:56px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:56px}
+.stats li{text-align:center}
+.stats b{display:block;font:700 44px Space,sans-serif;color:var(--a)}
+.stats span{color:var(--muted);font-size:14px}
+
+/* Projects stack on top of each other while scrolling */
+.project{position:relative;background:linear-gradient(145deg,#182142,#10172d);min-height:380px;margin-bottom:36px;transform-origin:50% 0;box-shadow:0 -18px 40px -24px #000}
+.stacking .project{position:sticky;top:calc(88px + var(--i)*22px);margin-bottom:30vh}
+.stacking .project:last-child{margin-bottom:0}
+.num{position:absolute;right:22px;top:6px;font:700 54px Space,sans-serif;color:transparent;-webkit-text-stroke:1px var(--line)}
+.project:nth-child(2){border-color:#2f6f6a}.project:nth-child(3){border-color:#6a5530}
+.flow li{animation:pulse 3s infinite}
+.flow li:nth-child(2){animation-delay:1s}.flow li:nth-child(3){animation-delay:2s}
+@keyframes pulse{0%,35%,100%{box-shadow:none;background:transparent}15%{box-shadow:0 0 22px -4px var(--b);background:rgba(94,234,212,.12)}}
+
+.js .reveal{opacity:0;transform:perspective(900px) translateY(50px) rotateX(-18deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.js .reveal.done{transition:transform .15s}
+h2::before{transition:width .8s .2s}.js h2:not(.in)::before{width:0}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.hero{min-height:0}.terminal{align-self:auto}}
+@media(prefers-reduced-motion:reduce){.js .enter,.js h1.enter,.marquee div,.flow li{animation:none}.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}}
+@media(min-width:761px){.terminal{justify-self:end;width:min(100%,330px);margin-top:200px}.terminal pre{font-size:12px;padding:16px}}
+@media(max-width:760px){.hero{padding-top:170px}main{overflow-x:clip}}
