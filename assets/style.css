@@ -87,8 +87,6 @@ h1{background:linear-gradient(100deg,#fff 30%,var(--b) 50%,var(--a) 65%,#fff 85%
 
 /* Projects stack on top of each other while scrolling */
 .project{position:relative;background:linear-gradient(145deg,#182142,#10172d);min-height:380px;margin-bottom:36px;transform-origin:50% 0;box-shadow:0 -18px 40px -24px #000}
-.stacking .project{position:sticky;top:calc(88px + var(--i)*22px);margin-bottom:30vh}
-.stacking .project:last-child{margin-bottom:0}
 .num{position:absolute;right:22px;top:6px;font:700 54px Space,sans-serif;color:transparent;-webkit-text-stroke:1px var(--line)}
 .project:nth-child(2){border-color:#2f6f6a}.project:nth-child(3){border-color:#6a5530}
 .flow li{animation:pulse 3s infinite}
@@ -103,3 +101,18 @@ h2::before{transition:width .8s .2s}.js h2:not(.in)::before{width:0}
 @media(prefers-reduced-motion:reduce){.js .enter,.js h1.enter,.marquee div,.flow li{animation:none}.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}}
 @media(min-width:761px){.terminal{justify-self:end;width:min(100%,330px);margin-top:200px}.terminal pre{font-size:12px;padding:16px}}
 @media(max-width:760px){.hero{padding-top:170px}main{overflow-x:clip}}
+
+/* Project deck */
+.stack.deck{height:calc(var(--card) + 36px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:16px}
+.stack.deck::-webkit-scrollbar{display:none}
+.stack.deck>div{position:relative}
+.deck .project{position:sticky;top:calc(var(--i)*18px);height:var(--card);margin:0;box-shadow:0 -18px 40px -18px #000}
+.snap{display:none}
+.deck .snap{display:block;position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+.controls[hidden]{display:none}
+.controls button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--muted);font:12px Mono,monospace;border-radius:999px}
+.controls .dot{width:12px;height:12px;transition:width .3s,background .3s}
+.controls .dot[aria-current="true"]{width:34px;background:var(--a);border-color:var(--a)}
+.controls .toggle{padding:7px 14px;margin-left:8px}
+@media(max-width:760px){.project{min-height:0;padding:20px;gap:0}.project .flow{display:none}.num{font-size:38px}}
