@@ -18,11 +18,11 @@ if (renderer) {
 
   // Central crystal with a wireframe shell
   const core = new Group();
-  const crystal = new Mesh(new IcosahedronGeometry(1.7, 0), new MeshPhysicalMaterial({color: 0xffa24d, metalness: .35, roughness: .08, clearcoat: 1, clearcoatRoughness: .04, flatShading: true}));
-  const shell = new Mesh(new IcosahedronGeometry(2.45, 1), new MeshBasicMaterial({color: 0x9a4200, wireframe: true, transparent: true, opacity: .4}));
+  const crystal = new Mesh(new IcosahedronGeometry(1.7, 0), new MeshPhysicalMaterial({color: 0xb4500c, metalness: .65, roughness: .08, clearcoat: 1, clearcoatRoughness: .04, flatShading: true}));
+  const shell = new Mesh(new IcosahedronGeometry(2.45, 1), new MeshBasicMaterial({color: 0xff7a0a, wireframe: true, transparent: true, opacity: .4}));
   core.add(crystal, shell);
   // Orbit rings, each carrying a satellite
-  const orbits = [[3.2, 1.25, .2, 0xd95f00, .6], [3.8, -.9, .7, 0xff8a1f, -.42], [4.4, .35, -.8, 0x8a3b00, .3]].map(([r, x, y, color, speed]) => {
+  const orbits = [[3.2, 1.25, .2, 0xffb454, .6], [3.8, -.9, .7, 0xff7a0a, -.42], [4.4, .35, -.8, 0xffd2a6, .3]].map(([r, x, y, color, speed]) => {
     const tilt = new Group(), spin = new Group();
     tilt.rotation.set(x, y, 0);
     const dot = new Mesh(new SphereGeometry(.16, 20, 20), new MeshPhysicalMaterial({color, metalness: .4, roughness: .05, clearcoat: 1}));
@@ -40,7 +40,7 @@ if (renderer) {
     pos[i] = (Math.random() - .5) * 44; pos[i + 1] = (Math.random() - .5) * 30; pos[i + 2] = (Math.random() - .5) * 20 - 4;
   }
   const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(pos, 3));
-  const stars = new Points(geo, new PointsMaterial({color: 0xd96c0f, size: .05, transparent: true, opacity: .7}));
+  const stars = new Points(geo, new PointsMaterial({color: 0xffb775, size: .05, transparent: true, opacity: .7}));
   scene.add(stars);
 
   let mx = 0, my = 0, home = {x: 0, y: 0, s: 1};
