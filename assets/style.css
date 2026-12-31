@@ -3,7 +3,7 @@
 @font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:Mono;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}
-:root{--bg:#0a0604;--card:rgba(255,138,31,.08);--line:rgba(255,138,31,.42);--text:#fff6ee;--muted:#cdbbad;--a:#ff8a1f;--b:#ffbd7a}
+:root{--bg:#fff1e2;--card:rgba(255,170,90,.3);--line:#8a3b00;--text:#2b1304;--muted:#5d3820;--a:#a84600;--b:#944000}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--text);font:400 16px/1.65 Inter,system-ui,sans-serif}
@@ -114,17 +114,28 @@ h2::before{transition:width .8s .2s}.js h2:not(.in)::before{width:0}
 .controls .dot[aria-current="true"]{width:34px;background:var(--a);border-color:var(--a)}
 @media(max-width:760px){.project{min-height:0;padding:20px;gap:0}.project .flow{display:none}.num{font-size:38px}}
 
-/* Glossy orange glass theme */
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 85% 10%,rgba(255,122,0,.28),transparent 70%),radial-gradient(55% 45% at 0% 75%,rgba(255,94,0,.18),transparent 70%),var(--bg)}
-html{background:var(--bg)}
-header{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
-.job,.skill,.cert,.terminal,.stats li{background:linear-gradient(160deg,rgba(255,190,130,.16),rgba(255,138,31,.07) 38%,rgba(255,110,0,.04));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,225,195,.35),inset 0 -12px 24px -18px rgba(255,138,31,.6),0 20px 40px -28px rgba(255,110,0,.6)}
-.stats li{padding:18px 10px}
-/* Stacked cards stay solid so text underneath never shows through */
-.project{background:linear-gradient(160deg,#4a2a12,#22130a 38%,#160c07);border:1px solid var(--a);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,225,195,.4),-18px 0 36px -20px #000}
-.project:nth-child(n){border-color:var(--a)}
-.btn,.tags li,.flow li,.controls button{background-color:rgba(255,138,31,.12);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,225,195,.3)}
-.btn{border-radius:999px}
-.primary{background:linear-gradient(180deg,#ffb061,#ff7a0a);border-color:#ffb061;color:#210f00}
-.controls .dot[aria-current="true"]{background-color:var(--a)}
-.marquee{background:rgba(255,138,31,.1)}
+/* Light orange high-gloss theme, dark borders */
+html{background:var(--bg);color-scheme:light}
+body{-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(55% 45% at 88% 8%,rgba(255,150,50,.55),transparent 70%),radial-gradient(50% 45% at 0% 70%,rgba(255,170,90,.45),transparent 70%),linear-gradient(160deg,#fffaf4,#ffeedb 50%,#ffe2c4)}
+header{background:rgba(255,226,196,.6);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);box-shadow:inset 0 1px 0 #fff,0 8px 24px -18px #8a3b00}
+.job,.skill,.cert,.terminal,.stats li,.project{position:relative;overflow:hidden;border:1.5px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.22) 46%,rgba(255,176,102,.28) 47%,rgba(255,196,138,.5));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.65),inset 0 -18px 30px -20px #ff8a1f,0 24px 40px -26px rgba(138,59,0,.65)}
+.deck .project,.project{position:relative;background:linear-gradient(180deg,#fffaf5,#ffe9d2 46%,#ffd6ab 47%,#ffe3c4)}
+.deck .project{position:sticky;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.65),inset 0 -18px 30px -20px #ff8a1f,-16px 0 28px -18px rgba(138,59,0,.55)}
+.project:nth-child(n){border-color:var(--line)}
+/* A band of light that sweeps across each glossy surface */
+.job::after,.skill::after,.cert::after,.terminal::after,.stats li::after,.project::after,.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);pointer-events:none;animation:gloss 7s ease-in-out infinite}
+@keyframes gloss{0%,65%{left:-60%}90%,100%{left:140%}}
+.terminal{box-shadow:inset 0 1px 0 #fff,0 30px 60px -30px rgba(138,59,0,.7)}
+.terminal figcaption{border-color:var(--line)}
+pre,.status{color:var(--text)}
+h1{background-image:linear-gradient(100deg,#6b2a00 30%,#e06a00 48%,#ffa04d 55%,#8a3b00 75%);filter:drop-shadow(0 2px 0 #fff)}
+.btn{position:relative;overflow:hidden;border-radius:999px}
+.btn,.tags li,.flow li,.controls button{border:1px solid var(--line);color:var(--text);background:linear-gradient(180deg,#fff,#ffe6cd 48%,#ffd2a3 52%,#ffe0bf);box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px #8a3b00}
+.primary,.controls .dot[aria-current="true"]{background:linear-gradient(180deg,#ffd3a6,#ffac5c 48%,#ff9433 52%,#ffb46b);border-color:var(--line);color:#2b1304}
+.controls .dot{padding:0}
+.progress{background:linear-gradient(90deg,#8a3b00,#ff8a1f)}
+.marquee{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,190,125,.45));box-shadow:inset 0 1px 0 #fff}
+.stats b{text-shadow:0 2px 0 #fff}
+@keyframes pulse{0%,35%,100%{filter:none}15%{filter:drop-shadow(0 0 10px #ff8a1f)}}
+@media(prefers-reduced-motion:reduce){.job::after,.skill::after,.cert::after,.terminal::after,.stats li::after,.project::after,.btn::after{display:none}}
